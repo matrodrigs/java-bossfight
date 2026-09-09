@@ -9,7 +9,6 @@ public class Player {
     private static final float SHOT_MUZZLE_Y_FACTOR = 0.70f;
     private static final float JUMP_BUFFER_DURATION = 0.11f;
     private static final float DASH_BUFFER_DURATION = 0.12f;
-    private static final float COYOTE_TIME_DURATION = 0.10f;
 
     private final Hitbox hitbox;
     private int health;
@@ -31,7 +30,6 @@ public class Player {
     private float animationTime;
     private float jumpBufferTimer;
     private float dashBufferTimer;
-    private float coyoteTimer;
     private int dashDirection = 1;
     private boolean dashStartedThisFrame;
     private boolean landedThisFrame;
@@ -58,7 +56,6 @@ public class Player {
         specialPoseTimer = Math.max(0f, specialPoseTimer - delta);
         jumpBufferTimer = Math.max(0f, jumpBufferTimer - delta);
         dashBufferTimer = Math.max(0f, dashBufferTimer - delta);
-        updateCoyoteTimer(delta, wasGrounded);
         queueBufferedInputs(jumpPressed, dashPressed);
         animationTime += delta;
         movingHorizontally = dashTimer > 0f;
@@ -248,14 +245,6 @@ public class Player {
         movingHorizontally = velocityX != 0f;
     }
 
-    private void updateCoyoteTimer(float delta, boolean wasGrounded) {
-        if (wasGrounded) {
-            coyoteTimer = COYOTE_TIME_DURATION;
-        } else {
-            coyoteTimer = Math.max(0f, coyoteTimer - delta);
-        }
-    }
-
     private void queueBufferedInputs(boolean jumpPressed, boolean dashPressed) {
         if (jumpPressed) {
             jumpBufferTimer = JUMP_BUFFER_DURATION;
@@ -270,10 +259,9 @@ public class Player {
     }
 
     private void updateJumpAndGravity(float delta, boolean allowBufferedJump) {
-        if (allowBufferedJump && jumpBufferTimer > 0f && coyoteTimer > 0f) {
+        if (allowBufferedJump && jumpBufferTimer > 0f && isOnGround()) {
             velocityY = Constants.PLAYER_JUMP_SPEED;
             jumpBufferTimer = 0f;
-            coyoteTimer = 0f;
         }
 
         velocityY += Constants.GRAVITY * delta;
