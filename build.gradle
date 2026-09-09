@@ -24,10 +24,6 @@ sourceSets {
             srcDirs = ['assets']
         }
     }
-    test {
-        java.srcDirs = []
-        resources.srcDirs = []
-    }
 }
 
 application {
