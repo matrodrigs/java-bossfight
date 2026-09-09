@@ -3,7 +3,7 @@ package com.bossfight.boss;
 import com.badlogic.gdx.graphics.Color;
 import com.bossfight.entities.Player;
 
-public class PhaseTwoTransitionState implements BossState {
+final class PhaseTwoTransitionState implements BossState {
     private static final float DURATION = 1.55f;
     private static final float[] SHOCKWAVE_TIMES = {0.16f, 0.48f, 0.82f, 1.16f};
 

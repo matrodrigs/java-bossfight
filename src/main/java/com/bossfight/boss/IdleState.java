@@ -2,11 +2,11 @@ package com.bossfight.boss;
 
 import com.bossfight.entities.Player;
 
-public class IdleState implements BossState {
+final class IdleState implements BossState {
     private final float duration;
     private float elapsed;
 
-    public IdleState(float duration) {
+    IdleState(float duration) {
         this.duration = duration;
     }
 

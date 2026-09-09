@@ -2,7 +2,7 @@ package com.bossfight.boss;
 
 import com.bossfight.entities.Player;
 
-public interface BossState {
+interface BossState {
     BossVisualState getVisualState();
 
     default void enter(Boss boss) {
@@ -12,8 +12,5 @@ public interface BossState {
 
     default boolean isInvulnerable() {
         return false;
-    }
-
-    default void exit(Boss boss) {
     }
 }

@@ -26,7 +26,6 @@ public class Boss {
 
     private final Hitbox hitbox;
     private final ArrayDeque<BossSoundEvent> soundEvents = new ArrayDeque<>();
-    private final int maxHealth;
     private final Color telegraphColor = new Color(1f, 0.24f, 0.1f, 1f);
     private BossState currentState;
     private Phase phase = Phase.ONE;
@@ -34,8 +33,6 @@ public class Boss {
     private int lastAttackIndex = -1;
     private int phaseTwoAttackCount;
     private BossState queuedFollowUpState;
-    private float x;
-    private float y;
     private float telegraphTimer;
     private float telegraphDuration = 1f;
     private float visualStateTime;
@@ -44,11 +41,9 @@ public class Boss {
     private float specialHitReactionTimer;
 
     public Boss() {
-        x = Constants.BOSS_START_X;
-        y = Constants.BOSS_START_Y;
-        maxHealth = Constants.BOSS_MAX_HEALTH;
-        health = maxHealth;
-        hitbox = new Hitbox(x, y, Constants.BOSS_WIDTH, Constants.BOSS_HEIGHT);
+        health = Constants.BOSS_MAX_HEALTH;
+        hitbox = new Hitbox(Constants.BOSS_START_X, Constants.BOSS_START_Y,
+                Constants.BOSS_WIDTH, Constants.BOSS_HEIGHT);
         currentState = new IdleState(1.2f);
     }
 
@@ -68,19 +63,14 @@ public class Boss {
         }
 
         currentState.update(this, delta, projectileSpawner, player);
-        hitbox.setPosition(x, y);
-    }
-
-    public boolean takeDamage(int amount) {
-        return takeDamage(amount, false);
     }
 
     public boolean takeDamage(int amount, boolean specialHit) {
-        if (isDefeated() || isInvulnerable()) {
+        if (isDefeated() || currentState.isInvulnerable()) {
             return false;
         }
 
-        health = MathUtils.clamp(health - amount, 0, maxHealth);
+        health = MathUtils.clamp(health - amount, 0, Constants.BOSS_MAX_HEALTH);
         hitReactionTimer = HIT_REACTION_DURATION;
         specialHitReactionTimer = specialHit ? SPECIAL_HIT_REACTION_DURATION : 0f;
         if (health == 0) {
@@ -92,7 +82,7 @@ public class Boss {
         return true;
     }
 
-    public void emitSound(BossSoundEvent soundEvent) {
+    void emitSound(BossSoundEvent soundEvent) {
         if (soundEvent != null && !isDefeated()) {
             soundEvents.offer(soundEvent);
             if (soundEvent == BossSoundEvent.VINE_STRIKE
@@ -117,7 +107,7 @@ public class Boss {
         telegraphTimer = telegraphDuration;
     }
 
-    public BossState createNextAttackState() {
+    BossState createNextAttackState() {
         if (queuedFollowUpState != null) {
             BossState followUpState = queuedFollowUpState;
             queuedFollowUpState = null;
@@ -151,7 +141,7 @@ public class Boss {
         };
     }
 
-    public void finishCurrentAttack() {
+    void finishCurrentAttack() {
         float recoveryDuration;
         if (isFinalRage()) {
             recoveryDuration = FINAL_RAGE_RECOVERY_DURATION;
@@ -168,11 +158,7 @@ public class Boss {
         setState(new IdleState(CHAIN_RECOVERY_DURATION));
     }
 
-    public void setState(BossState nextState) {
-        if (currentState != null) {
-            currentState.exit(this);
-        }
-
+    void setState(BossState nextState) {
         currentState = nextState;
         visualStateTime = 0f;
         actionImpulseTimer = 0f;
@@ -191,24 +177,20 @@ public class Boss {
         return health <= 0;
     }
 
-    public boolean isInvulnerable() {
-        return currentState.isInvulnerable();
-    }
-
     private boolean reachedPhaseTwoHealth() {
-        return health <= maxHealth * 0.5f && !isDefeated();
+        return health <= Constants.BOSS_MAX_HEALTH * 0.5f && !isDefeated();
     }
 
     private boolean reachedFinalRageHealth() {
-        return health <= maxHealth * FINAL_RAGE_HEALTH_RATIO && !isDefeated();
+        return health <= Constants.BOSS_MAX_HEALTH * FINAL_RAGE_HEALTH_RATIO && !isDefeated();
     }
 
     public float getCenterX() {
-        return x + Constants.BOSS_WIDTH * 0.5f;
+        return Constants.BOSS_START_X + Constants.BOSS_WIDTH * 0.5f;
     }
 
     public float getCenterY() {
-        return y + Constants.BOSS_HEIGHT * 0.5f;
+        return Constants.BOSS_START_Y + Constants.BOSS_HEIGHT * 0.5f;
     }
 
     public Hitbox getHitbox() {

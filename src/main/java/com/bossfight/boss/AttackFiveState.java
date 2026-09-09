@@ -6,7 +6,7 @@ import com.bossfight.config.Constants;
 import com.bossfight.entities.Player;
 import com.bossfight.entities.Projectile;
 
-public class AttackFiveState implements BossState {
+final class AttackFiveState implements BossState {
     private static final int LANE_COUNT = 8;
     private static final int TOTAL_VINES = 8;
     private static final int MAX_PENDING_VINES = 3;

@@ -6,7 +6,7 @@ import com.bossfight.config.Constants;
 import com.bossfight.entities.Player;
 import com.bossfight.entities.Projectile;
 
-public class AttackFourState implements BossState {
+final class AttackFourState implements BossState {
     private static final int TOTAL_CORRIDOR_SPORES = 7;
     private static final int MAX_REPEATED_LANES = 2;
     private static final float FIRST_SPORE_DELAY = 0.32f;

@@ -6,7 +6,7 @@ import com.bossfight.entities.Player;
 import com.bossfight.entities.Projectile;
 import com.bossfight.config.Constants;
 
-public class AttackOneState implements BossState {
+final class AttackOneState implements BossState {
     private static final float WARNING_TIME = 0.62f;
     private static final float CHAIN_WARNING_TIME = 0.58f;
 
@@ -22,7 +22,7 @@ public class AttackOneState implements BossState {
     private int strikesFired;
     private int strikesTotal;
 
-    public AttackOneState() {
+    AttackOneState() {
         this(0, false);
     }
 

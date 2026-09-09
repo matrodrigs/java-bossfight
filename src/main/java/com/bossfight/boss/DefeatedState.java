@@ -2,7 +2,7 @@ package com.bossfight.boss;
 
 import com.bossfight.entities.Player;
 
-public class DefeatedState implements BossState {
+final class DefeatedState implements BossState {
     @Override
     public BossVisualState getVisualState() {
         return BossVisualState.DEFEATED;
