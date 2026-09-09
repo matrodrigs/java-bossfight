@@ -87,7 +87,7 @@ Na primeira execução, o Gradle baixa as dependências automaticamente. O launc
 ## Destaques
 
 - **Boss em múltiplas fases:** máquina de estados com padrões sorteados sem repetição imediata, transições próprias e uma etapa final mais agressiva.
-- **Combate responsivo:** pulo com coyote time e input buffer, dash, tiro contínuo, especial carregável, knockback e hitstop.
+- **Combate responsivo:** pulo com input buffer, dash, tiro contínuo, especial carregável, knockback e hitstop.
 - **Ataques legíveis:** telegraphs antecipam espinhos, sementes, bolotas, pólen e zonas de impacto.
 - **Direção de arte vintage:** cenário em camadas, animações desenhadas, textura de filme antigo e transições em íris.
 - **Feedback audiovisual:** partículas, camera shake, reações a acertos, locuções e trilhas que acompanham as fases da batalha.
