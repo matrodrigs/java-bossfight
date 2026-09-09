@@ -77,9 +77,6 @@ final class BattleFlow {
         }
 
         introPausedForTransition = false;
-        introTimer = 0f;
-        introVoicePlayed = false;
-        fightStarted = false;
     }
 
     void beginPhaseTwoMusicTransition() {

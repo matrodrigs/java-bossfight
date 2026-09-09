@@ -39,7 +39,6 @@ public class Player {
         x = Constants.PLAYER_START_X;
         y = Constants.PLAYER_START_Y;
         health = Constants.PLAYER_MAX_HEALTH;
-        specialEnergy = 0f;
         hitbox = new Hitbox(x, y, Constants.PLAYER_WIDTH, Constants.PLAYER_HEIGHT);
     }
 
