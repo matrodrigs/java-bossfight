@@ -160,10 +160,6 @@ public class Projectile {
                 || y > Constants.WORLD_HEIGHT + 100f;
     }
 
-    public void deactivate() {
-        active = false;
-    }
-
     public boolean isActive() {
         return active;
     }

@@ -60,7 +60,6 @@ public final class ProjectileSystem implements ProjectileSpawner {
         for (int i = projectiles.size - 1; i >= 0; i--) {
             Projectile projectile = projectiles.get(i);
             if (removalRule.test(projectile)) {
-                projectile.deactivate();
                 projectiles.removeIndex(i);
             }
         }
