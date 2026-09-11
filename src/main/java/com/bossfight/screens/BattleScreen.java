@@ -13,6 +13,7 @@ import com.bossfight.boss.BossSoundEvent;
 import com.bossfight.boss.BossVisualState;
 import com.bossfight.config.Constants;
 import com.bossfight.entities.Player;
+import com.bossfight.entities.PlayerInput;
 import com.bossfight.entities.Projectile;
 import com.bossfight.input.BattleInput;
 import com.bossfight.rendering.BattleHud;
@@ -210,7 +211,7 @@ public class BattleScreen extends ScreenAdapter {
             return true;
         }
         if (!battleFlow.isFightStarted()) {
-            player.update(delta, false, false, false, false);
+            player.update(delta, PlayerInput.NONE);
             return true;
         }
         return false;
@@ -226,11 +227,10 @@ public class BattleScreen extends ScreenAdapter {
     }
 
     private void updatePlayer(float delta) {
-        boolean jump = battleInput.consumeJump();
-        boolean dash = battleInput.consumeDash();
+        PlayerInput playerInput = battleInput.consumePlayerInput();
         boolean special = battleInput.consumeSpecial();
 
-        player.update(delta, battleInput.isMoveLeftHeld(), battleInput.isMoveRightHeld(), jump, dash);
+        player.update(delta, playerInput);
         playMovementFeedback();
         firePlayerProjectile(special);
     }

@@ -42,7 +42,7 @@ public class Player {
         hitbox = new Hitbox(x, y, Constants.PLAYER_WIDTH, Constants.PLAYER_HEIGHT);
     }
 
-    public void update(float delta, boolean moveLeft, boolean moveRight, boolean jumpPressed, boolean dashPressed) {
+    public void update(float delta, PlayerInput input) {
         dashStartedThisFrame = false;
         landedThisFrame = false;
         boolean wasGrounded = isOnGround();
@@ -55,7 +55,7 @@ public class Player {
         specialPoseTimer = Math.max(0f, specialPoseTimer - delta);
         jumpBufferTimer = Math.max(0f, jumpBufferTimer - delta);
         dashBufferTimer = Math.max(0f, dashBufferTimer - delta);
-        queueBufferedInputs(jumpPressed, dashPressed);
+        queueBufferedInputs(input.jumpPressed(), input.dashPressed());
         animationTime += delta;
         movingHorizontally = dashTimer > 0f;
 
@@ -68,7 +68,7 @@ public class Player {
             knockbackVelocityX *= 0.86f;
             updateJumpAndGravity(delta, false);
         } else {
-            updateHorizontalMovement(delta, moveLeft, moveRight);
+            updateHorizontalMovement(delta, input.moveLeft(), input.moveRight());
             updateJumpAndGravity(delta, true);
             tryStartDash();
         }

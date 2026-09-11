@@ -2,6 +2,7 @@ package com.bossfight.input;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.bossfight.entities.PlayerInput;
 
 public final class BattleInput {
     private boolean jumpQueued;
@@ -21,28 +22,15 @@ public final class BattleInput {
         shootHeld = Gdx.input.isButtonPressed(Input.Buttons.LEFT);
     }
 
-    public boolean isMoveLeftHeld() {
-        return moveLeft;
-    }
-
-    public boolean isMoveRightHeld() {
-        return moveRight;
-    }
-
     public boolean isShootHeld() {
         return shootHeld;
     }
 
-    public boolean consumeJump() {
-        boolean queued = jumpQueued;
+    public PlayerInput consumePlayerInput() {
+        PlayerInput input = new PlayerInput(moveLeft, moveRight, jumpQueued, dashQueued);
         jumpQueued = false;
-        return queued;
-    }
-
-    public boolean consumeDash() {
-        boolean queued = dashQueued;
         dashQueued = false;
-        return queued;
+        return input;
     }
 
     public boolean consumeSpecial() {

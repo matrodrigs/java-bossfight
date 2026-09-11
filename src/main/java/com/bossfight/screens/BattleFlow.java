@@ -8,6 +8,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.bossfight.boss.Boss;
 import com.bossfight.config.Constants;
 import com.bossfight.entities.Player;
+import com.bossfight.entities.PlayerInput;
 import com.bossfight.audio.AudioManager;
 import com.bossfight.effects.CameraShake;
 import com.bossfight.effects.ParticleSystem;
@@ -155,7 +156,7 @@ final class BattleFlow {
 
     void updateKnockoutSequence(float delta, Player player, ParticleSystem particles, Boss boss) {
         knockoutTimer += delta;
-        player.update(delta, false, false, false, false);
+        player.update(delta, PlayerInput.NONE);
 
         if (knockoutTimer < KNOCKOUT_PARTICLE_DURATION) {
             knockoutParticleTimer -= delta;
