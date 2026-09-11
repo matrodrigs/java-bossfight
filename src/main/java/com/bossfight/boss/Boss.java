@@ -77,7 +77,7 @@ public class Boss {
             soundEvents.clear();
             setState(new DefeatedState());
         } else if (specialHit) {
-            emitSound(BossSoundEvent.BOSS_STAGGER);
+            emitSound(BossSoundEvent.STAGGER);
         }
         return true;
     }
@@ -85,13 +85,7 @@ public class Boss {
     void emitSound(BossSoundEvent soundEvent) {
         if (soundEvent != null && !isDefeated()) {
             soundEvents.offer(soundEvent);
-            if (soundEvent == BossSoundEvent.VINE_STRIKE
-                    || soundEvent == BossSoundEvent.MAGIC_VOLLEY
-                    || soundEvent == BossSoundEvent.POLLEN_DROP
-                    || soundEvent == BossSoundEvent.BOSS_STAGGER
-                    || soundEvent == BossSoundEvent.FINAL_RAGE
-                    || soundEvent == BossSoundEvent.PHASE_ROAR
-                    || soundEvent == BossSoundEvent.PHASE_SHOCKWAVE) {
+            if (soundEvent.triggersActionImpulse()) {
                 actionImpulseTimer = ACTION_IMPULSE_DURATION;
             }
         }

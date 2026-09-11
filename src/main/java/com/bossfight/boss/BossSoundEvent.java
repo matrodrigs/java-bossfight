@@ -1,15 +1,25 @@
 package com.bossfight.boss;
 
 public enum BossSoundEvent {
-    VINE_CHARGE,
-    VINE_STRIKE,
-    MAGIC_CHARGE,
-    MAGIC_VOLLEY,
-    POLLEN_CHARGE,
-    POLLEN_DROP,
-    BOSS_STAGGER,
-    CHAIN_WARNING,
-    FINAL_RAGE,
-    PHASE_ROAR,
-    PHASE_SHOCKWAVE
+    VINE_CHARGE(false),
+    VINE_STRIKE(true),
+    MAGIC_CHARGE(false),
+    MAGIC_VOLLEY(true),
+    POLLEN_CHARGE(false),
+    POLLEN_DROP(true),
+    STAGGER(true),
+    CHAIN_WARNING(false),
+    FINAL_RAGE(true),
+    PHASE_ROAR(true),
+    PHASE_SHOCKWAVE(true);
+
+    private final boolean triggersActionImpulse;
+
+    BossSoundEvent(boolean triggersActionImpulse) {
+        this.triggersActionImpulse = triggersActionImpulse;
+    }
+
+    boolean triggersActionImpulse() {
+        return triggersActionImpulse;
+    }
 }

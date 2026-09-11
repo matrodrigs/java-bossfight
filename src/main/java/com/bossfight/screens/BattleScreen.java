@@ -361,38 +361,38 @@ public class BattleScreen extends ScreenAdapter {
     private void playBossSoundEvents() {
         BossSoundEvent soundEvent;
         while ((soundEvent = boss.pollSoundEvent()) != null) {
-            if (soundEvent == BossSoundEvent.PHASE_ROAR) {
-                battleFlow.beginPhaseTwoMusicTransition();
-                game.getAudioManager().playBossPhaseRoar();
-                cameraShake.request(PHASE_ROAR_SHAKE_MAGNITUDE, PHASE_ROAR_SHAKE_DURATION);
-                phaseShockwaveEffect.spawn(1.35f);
-                continue;
-            }
+            playBossSoundEvent(soundEvent);
+        }
+    }
 
-            AudioManager.Cue cue = switch (soundEvent) {
-                case VINE_CHARGE -> AudioManager.Cue.BOSS_VINE_CHARGE;
-                case VINE_STRIKE -> AudioManager.Cue.BOSS_VINE_STRIKE;
-                case MAGIC_CHARGE -> AudioManager.Cue.BOSS_MAGIC_CHARGE;
-                case MAGIC_VOLLEY -> AudioManager.Cue.BOSS_MAGIC_VOLLEY;
-                case POLLEN_CHARGE -> AudioManager.Cue.BOSS_POLLEN_CHARGE;
-                case POLLEN_DROP -> AudioManager.Cue.BOSS_POLLEN_DROP;
-                case BOSS_STAGGER -> AudioManager.Cue.BOSS_STAGGER;
-                case CHAIN_WARNING -> AudioManager.Cue.BOSS_CHAIN_WARNING;
-                case FINAL_RAGE -> AudioManager.Cue.BOSS_FINAL_RAGE;
-                case PHASE_SHOCKWAVE -> AudioManager.Cue.BOSS_PHASE_SHOCKWAVE;
-                case PHASE_ROAR -> throw new IllegalStateException(
-                        "O rugido da fase deve usar o efeito sonoro gravado");
-            };
-            game.getAudioManager().playCue(cue);
-            if (soundEvent == BossSoundEvent.BOSS_STAGGER) {
+    private void playBossSoundEvent(BossSoundEvent soundEvent) {
+        AudioManager audioManager = game.getAudioManager();
+        switch (soundEvent) {
+            case VINE_CHARGE -> audioManager.playCue(AudioManager.Cue.BOSS_VINE_CHARGE);
+            case VINE_STRIKE -> audioManager.playCue(AudioManager.Cue.BOSS_VINE_STRIKE);
+            case MAGIC_CHARGE -> audioManager.playCue(AudioManager.Cue.BOSS_MAGIC_CHARGE);
+            case MAGIC_VOLLEY -> audioManager.playCue(AudioManager.Cue.BOSS_MAGIC_VOLLEY);
+            case POLLEN_CHARGE -> audioManager.playCue(AudioManager.Cue.BOSS_POLLEN_CHARGE);
+            case POLLEN_DROP -> audioManager.playCue(AudioManager.Cue.BOSS_POLLEN_DROP);
+            case CHAIN_WARNING -> audioManager.playCue(AudioManager.Cue.BOSS_CHAIN_WARNING);
+            case STAGGER -> {
+                audioManager.playCue(AudioManager.Cue.BOSS_STAGGER);
                 cameraShake.request(8f, 0.20f);
             }
-            if (soundEvent == BossSoundEvent.FINAL_RAGE) {
+            case FINAL_RAGE -> {
+                audioManager.playCue(AudioManager.Cue.BOSS_FINAL_RAGE);
                 cameraShake.request(18f, 0.82f);
                 phaseShockwaveEffect.spawn(1.28f);
                 particleSystem.spawnBossRage(boss.getCenterX() - 28f, Constants.FLOOR_Y + 300f);
             }
-            if (soundEvent == BossSoundEvent.PHASE_SHOCKWAVE) {
+            case PHASE_ROAR -> {
+                battleFlow.beginPhaseTwoMusicTransition();
+                audioManager.playBossPhaseRoar();
+                cameraShake.request(PHASE_ROAR_SHAKE_MAGNITUDE, PHASE_ROAR_SHAKE_DURATION);
+                phaseShockwaveEffect.spawn(1.35f);
+            }
+            case PHASE_SHOCKWAVE -> {
+                audioManager.playCue(AudioManager.Cue.BOSS_PHASE_SHOCKWAVE);
                 cameraShake.request(PHASE_SHOCKWAVE_SHAKE_MAGNITUDE, PHASE_SHOCKWAVE_SHAKE_DURATION);
                 phaseShockwaveEffect.spawn(1.1f);
             }
