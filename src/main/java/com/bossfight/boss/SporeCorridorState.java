@@ -6,7 +6,7 @@ import com.bossfight.config.Constants;
 import com.bossfight.entities.Player;
 import com.bossfight.entities.Projectile;
 
-final class AttackFourState implements BossState {
+final class SporeCorridorState implements BossState {
     private static final int TOTAL_CORRIDOR_SPORES = 7;
     private static final int MAX_REPEATED_LANES = 2;
     private static final float FIRST_SPORE_DELAY = 0.32f;
@@ -65,7 +65,7 @@ final class AttackFourState implements BossState {
         }
 
         if (finishTimer <= 0f && puffsSpawned == TOTAL_CORRIDOR_SPORES) {
-            boss.finishCurrentAttack(AttackOneState.chainedStrike());
+            boss.finishCurrentAttack(VineStrikeState.chainedStrike());
         }
     }
 

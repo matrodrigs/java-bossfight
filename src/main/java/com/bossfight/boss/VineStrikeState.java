@@ -6,7 +6,7 @@ import com.bossfight.entities.Player;
 import com.bossfight.entities.Projectile;
 import com.bossfight.config.Constants;
 
-final class AttackOneState implements BossState {
+final class VineStrikeState implements BossState {
     private static final float WARNING_TIME = 0.62f;
     private static final float CHAIN_WARNING_TIME = 0.58f;
 
@@ -22,17 +22,17 @@ final class AttackOneState implements BossState {
     private int strikesFired;
     private int strikesTotal;
 
-    AttackOneState() {
+    VineStrikeState() {
         this(0, false);
     }
 
-    private AttackOneState(int forcedStrikeCount, boolean chainFollowUp) {
+    private VineStrikeState(int forcedStrikeCount, boolean chainFollowUp) {
         this.forcedStrikeCount = forcedStrikeCount;
         this.chainFollowUp = chainFollowUp;
     }
 
-    static AttackOneState chainedStrike() {
-        return new AttackOneState(1, true);
+    static VineStrikeState chainedStrike() {
+        return new VineStrikeState(1, true);
     }
 
     @Override

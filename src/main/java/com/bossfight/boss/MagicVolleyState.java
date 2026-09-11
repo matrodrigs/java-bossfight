@@ -7,7 +7,7 @@ import com.bossfight.entities.Player;
 import com.bossfight.entities.Projectile;
 import com.bossfight.config.Constants;
 
-final class AttackTwoState implements BossState {
+final class MagicVolleyState implements BossState {
     private static final float PHASE_ONE_INITIAL_WARNING = 0.58f;
     private static final float PHASE_TWO_INITIAL_WARNING = 0.70f;
     private static final float PHASE_ONE_VOLLEY_INTERVAL = 0.52f;

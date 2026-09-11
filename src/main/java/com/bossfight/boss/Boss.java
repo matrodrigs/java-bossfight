@@ -133,11 +133,12 @@ public class Boss {
         }
 
         return switch (nextAttackIndex) {
-            case 0 -> new AttackOneState();
-            case 1 -> new AttackTwoState();
-            case 2 -> new AttackThreeState();
-            case 3 -> new AttackFourState();
-            default -> new AttackFiveState();
+            case 0 -> new VineStrikeState();
+            case 1 -> new MagicVolleyState();
+            case 2 -> new PollenRainState();
+            case 3 -> new SporeCorridorState();
+            case 4 -> new VineBarrageState();
+            default -> throw new IllegalStateException("Índice de ataque inválido: " + nextAttackIndex);
         };
     }
 
