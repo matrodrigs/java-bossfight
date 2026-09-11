@@ -6,6 +6,8 @@ import com.bossfight.entities.Player;
 import com.bossfight.entities.Projectile;
 import com.bossfight.config.Constants;
 
+import java.util.OptionalDouble;
+
 final class PollenRainState implements BossState {
     private static final float COLUMN_WARNING_TIME = 0.36f;
     private static final int MAX_PENDING_COLUMNS = 5;
@@ -72,9 +74,10 @@ final class PollenRainState implements BossState {
 
     private void updatePendingColumns(Boss boss, float delta, ProjectileSpawner projectileSpawner) {
         pendingColumns.update(delta);
-        float expiredPosition;
-        while (!Float.isNaN(expiredPosition = pendingColumns.pollExpiredPosition())) {
-            spawnFallingProjectile(boss, projectileSpawner, expiredPosition);
+        OptionalDouble expiredPosition = pendingColumns.pollExpiredPosition();
+        while (expiredPosition.isPresent()) {
+            spawnFallingProjectile(boss, projectileSpawner, (float) expiredPosition.getAsDouble());
+            expiredPosition = pendingColumns.pollExpiredPosition();
         }
     }
 

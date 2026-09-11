@@ -6,6 +6,8 @@ import com.bossfight.config.Constants;
 import com.bossfight.entities.Player;
 import com.bossfight.entities.Projectile;
 
+import java.util.OptionalDouble;
+
 final class VineBarrageState implements BossState {
     private static final int LANE_COUNT = 8;
     private static final int TOTAL_VINES = 8;
@@ -75,9 +77,10 @@ final class VineBarrageState implements BossState {
 
     private void updatePendingVines(Boss boss, float delta, ProjectileSpawner projectileSpawner) {
         pendingVines.update(delta);
-        float expiredPosition;
-        while (!Float.isNaN(expiredPosition = pendingVines.pollExpiredPosition())) {
-            spawnVine(boss, projectileSpawner, expiredPosition);
+        OptionalDouble expiredPosition = pendingVines.pollExpiredPosition();
+        while (expiredPosition.isPresent()) {
+            spawnVine(boss, projectileSpawner, (float) expiredPosition.getAsDouble());
+            expiredPosition = pendingVines.pollExpiredPosition();
         }
     }
 
