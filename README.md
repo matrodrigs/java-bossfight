@@ -1,62 +1,23 @@
-# Fúria Botânica
+<h1 align="center">Fúria Botânica</h1>
 
-<p><samp>Java · libGDX · Programação Orientada a Objetos</samp></p>
+<p align="center">Desvie dos espinhos e derrote uma flor gigante que fica mais rápida a cada fase.</p>
 
-Um boss fight 2D com combate rápido, padrões progressivos e estética de animação vintage.
-Desenvolvido como trabalho da disciplina de **Programação Orientada a Objetos (POO)**.
+<p align="center"><samp><a href="#gameplay">Gameplay</a> · <a href="#controles">Controles</a> · <a href="#como-executar">Como executar</a> · <a href="#arquitetura">Arquitetura</a></samp></p>
 
-[Gameplay](#gameplay) · [Como executar](#como-executar) · [Controles](#controles) · [Arquitetura](#arquitetura)
-
-![Batalha contra o boss floral em Fúria Botânica](docs/screenshots/battle.png)
-
-Em **Fúria Botânica: O Jardim Maldito**, você enfrenta uma flor gigante que muda de fase
-conforme perde vida. O combate combina tiros, pulos e dash. Acertar o chefe carrega um
-ataque especial.
+![Batalha contra a flor gigante em Fúria Botânica](docs/screenshots/battle.png)
 
 ## Gameplay
 
 https://github.com/user-attachments/assets/0798e6e3-3911-4118-8fe1-a1ccaabd6469
 
-## Como executar
-
-### Requisitos
-
-- [JDK 21](https://adoptium.net/temurin/releases/?version=21) instalado e configurado no `JAVA_HOME`.
-- Windows, Linux ou macOS com suporte a OpenGL compatível com LWJGL3.
-- Git para clonar o repositório.
-
-O Gradle Wrapper já está incluído; não é necessário instalar o Gradle separadamente.
-
-### 1. Clone o projeto
-
-```bash
-git clone https://github.com/matrodrigs/java-bossfight.git
-cd java-bossfight
-```
-
-### 2. Inicie o jogo
-
-No Windows:
-
-```powershell
-.\gradlew.bat run
-```
-
-No Linux ou macOS:
-
-```bash
-chmod +x gradlew
-./gradlew run
-```
-
-Na primeira execução, o Gradle baixa as dependências automaticamente. O launcher abre o jogo em tela cheia, usando uma resolução interna de `1280 × 720`.
+Em **Fúria Botânica: O Jardim Maldito**, a flor dá sinais antes de atacar. Observe as marcas no chão, pule ou use o dash para escapar e continue atirando. Cada acerto carrega o ataque especial.
 
 <details>
-<summary>Abrir no IntelliJ IDEA</summary>
+<summary>Como a luta muda a cada fase (contém spoilers)</summary>
 
-1. Abra a pasta do repositório como um projeto Gradle.
-2. Selecione o JDK 21 para o projeto.
-3. Execute a task Gradle `run` ou a classe `com.bossfight.desktop.DesktopLauncher`.
+- **Início** — A flor alterna espinhos em diferentes alturas, rajadas na sua direção e chuva de pólen. As marcas na arena indicam onde o pólen vai cair.
+- **Metade da vida** — A arena muda e a flor começa a encadear ataques. Prepare-se para corredores de esporos, vinhas verticais e projéteis em arco.
+- **Últimos 20% de vida** — A pausa entre ataques fica ainda mais curta. Aproveite cada brecha para disparar o especial.
 
 </details>
 
@@ -67,8 +28,8 @@ Na primeira execução, o Gradle baixa as dependências automaticamente. O launc
 | Mover | `A` / `D` |
 | Pular | `Espaço` |
 | Dash | `Shift esquerdo` |
-| Atirar | Segurar `botão esquerdo do mouse` |
-| Ataque especial | `Botão direito do mouse` |
+| Atirar | Segure o botão esquerdo do mouse |
+| Ataque especial | Botão direito do mouse |
 | Voltar ao menu | `Esc` |
 | Alternar tela cheia | `F11` |
 
@@ -84,45 +45,77 @@ Na primeira execução, o Gradle baixa as dependências automaticamente. O launc
 
 </details>
 
-## Destaques
+## Como executar
 
-- **Boss em múltiplas fases:** máquina de estados com padrões sorteados sem repetição imediata, transições próprias e uma etapa final mais agressiva.
-- **Combate responsivo:** pulo com input buffer, dash, tiro contínuo, especial carregável, knockback e hitstop.
-- **Ataques legíveis:** telegraphs antecipam espinhos, sementes, bolotas, pólen e zonas de impacto.
-- **Direção de arte vintage:** cenário em camadas, animações desenhadas, textura de filme antigo e transições em íris.
-- **Feedback audiovisual:** partículas, camera shake, reações a acertos, locuções e trilhas que acompanham as fases da batalha.
-- **Experiência completa:** menu, introdução `READY? / GO!`, HUD, vitória, derrota e revanche rápida.
+Você precisa de Git, [JDK 21](https://adoptium.net/temurin/releases/?version=21) configurado em `JAVA_HOME` e suporte a OpenGL compatível com LWJGL3. O projeto inclui o Gradle Wrapper.
+
+### Clone o projeto
+
+```bash
+git clone https://github.com/matrodrigs/java-bossfight.git
+cd java-bossfight
+```
+
+### Inicie o jogo
+
+**Windows**
+
+```powershell
+.\gradlew.bat run
+```
+
+**Linux ou macOS**
+
+```bash
+chmod +x gradlew
+./gradlew run
+```
+
+Na primeira execução, o Gradle baixa as dependências automaticamente. O jogo abre em tela cheia com resolução interna de `1280 × 720`.
 
 <details>
-<summary><strong>Como a batalha evolui (contém spoilers de gameplay)</strong></summary>
+<summary>Abrir no IntelliJ IDEA</summary>
 
-### Fase inicial
-
-O boss alterna entre golpes de espinhos em diferentes alturas, rajadas direcionadas e chuva de pólen com áreas de queda sinalizadas.
-
-### Segunda fase
-
-Ao chegar à metade da vida, a flor altera a arena e acelera o ritmo. Novos padrões incluem corredores de esporos, vinhas verticais, obstáculos em arco e ataques encadeados.
-
-### Fúria final
-
-Nos últimos 20% de vida, o tempo de recuperação diminui e as sequências ficam mais intensas até o knockout.
+1. Abra a pasta do repositório como um projeto Gradle.
+2. Selecione o JDK 21 para o projeto.
+3. Execute a tarefa `run` do Gradle ou a classe `com.bossfight.desktop.DesktopLauncher`.
 
 </details>
 
-## Tecnologias
+<details>
+<summary>Compilar sem iniciar o jogo</summary>
 
-| Tecnologia | Uso no projeto |
-| --- | --- |
-| **Java 21** | Código do jogo e recursos modernos da linguagem |
-| **libGDX 1.14.1** | Loop principal, input, áudio, câmera e renderização 2D |
-| **LWJGL3** | Backend desktop e integração com OpenGL |
-| **Gradle 8.14.3** | Build, dependências e execução |
-| **Java2D** | Geração das texturas de texto com as fontes do projeto |
+Na raiz do projeto, execute `.\gradlew.bat build` no Windows ou `./gradlew build` no Linux e no macOS.
+
+</details>
 
 ## Arquitetura
 
-O código separa regras de combate, apresentação e fluxo de telas para manter a luta fácil de evoluir:
+O jogo foi desenvolvido em **Java 21** com **libGDX** para a disciplina de **Programação Orientada a Objetos**. O comportamento da flor é um exemplo do padrão **State**.
+
+Cada ataque implementa [`BossState`](src/main/java/com/bossfight/boss/BossState.java) e controla o aviso visual, o golpe e o fim do movimento. A classe [`Boss`](src/main/java/com/bossfight/boss/Boss.java) escolhe o próximo ataque sem repetir o anterior, encadeia golpes e muda de fase conforme a flor perde vida.
+
+<details>
+<summary>Combate, arte e som</summary>
+
+O jogo guarda o comando de pulo por um breve intervalo e combina tiro contínuo, dash e ataque especial. Quando um golpe acerta o alvo, o recuo, as partículas e uma breve pausa na ação reforçam o impacto.
+
+O cenário em camadas, a textura de película e as transições em íris remetem aos desenhos animados clássicos. As locuções e a trilha acompanham a luta, da abertura ao resultado. Na tela final, pressione `R` para jogar de novo.
+
+</details>
+
+<details>
+<summary>Tecnologias e versões</summary>
+
+| Tecnologia | Uso no projeto |
+| --- | --- |
+| **Java 21** | Regras de combate e comportamento dos personagens |
+| **libGDX 1.14.1** | Loop principal, controles, áudio, câmera e renderização 2D |
+| **LWJGL3** | Janela do jogo e integração com OpenGL |
+| **Gradle 8.14.3** | Compilação, dependências e execução |
+| **Java2D** | Renderização de texto com as fontes do projeto |
+
+</details>
 
 <details>
 <summary>Mapa do código e dos assets</summary>
@@ -148,26 +141,12 @@ assets/
 
 </details>
 
-A lógica do boss usa o padrão **State**: cada ataque implementa seu próprio comportamento, telegraph e encerramento, enquanto `Boss` decide transições, fases e encadeamentos.
+## Créditos
 
-## Build de verificação
+Desenvolvido por [Mateus Rodrigues](https://github.com/matrodrigs).
 
-Para compilar o projeto sem iniciar o jogo:
-
-```bash
-./gradlew build
-```
-
-No Windows, use `.\gradlew.bat build`.
-
-## Assets e créditos
-
-Este projeto não inclui sprites, músicas, efeitos, logos ou fontes oficiais de *Cuphead*. A inspiração está na linguagem visual das animações clássicas. Os arquivos usados pelo jogo foram criados ou obtidos separadamente.
-
-As origens e licenças de imagens, áudios e fontes estão documentadas em [`docs/ASSETS_LICENSES.md`](docs/ASSETS_LICENSES.md). Assets de terceiros permanecem sob suas licenças originais e não são relicenciados pela MIT.
+O [guia de recursos](docs/ASSETS_LICENSES.md) reúne as origens e licenças das imagens, dos áudios e das fontes. O projeto não utiliza arquivos oficiais de *Cuphead*.
 
 ## Licença
 
-O código-fonte deste projeto está disponível sob a [Licença MIT](LICENSE).
-
-<sub>Desenvolvido por <a href="https://github.com/matrodrigs">Mateus Rodrigues</a>.</sub>
+A [licença MIT](LICENSE) se aplica ao código-fonte. Os recursos de terceiros mantêm suas licenças originais.
